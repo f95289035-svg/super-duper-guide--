@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Store — Испытай удачу</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ background:#f5f5f7;color:#1d1d1f;
+}
+header{
+ background:#fff;padding:16px;
+ text-align:center;font-size:22px;
+ font-weight:700;
+}
+header span{font-size:25px}
+main{
+ max-width:500px;margin:35px auto;
+ padding:20px;text-align:center;
+}
+h1{font-size:36px;letter-spacing:-1px}
+.sub{color:#6e6e73;font-size:17px}
+.card{
+ background:white;border-radius:25px;
+ padding:30px 20px;margin-top:25px;
+ box-shadow:0 5px 25px #0000000b;
+}
+.phone{font-size:85px;margin:15px}
+button{
+ background:#0071e3;color:white;
+ border:0;border-radius:30px;
+ padding:15px 35px;font-size:17px;
+ cursor:pointer;
+}
+button:disabled{background:#999}
+#attempts{margin:20px;color:#6e6e73}
+#result{margin-top:25px;font-size:22px;font-weight:600}
+footer{margin-top:40px;color:#86868b;font-size:12px}
+</style>
+</head>
+<body>
+<header><span>●</span> Apple Store</header>
+
+<main>
+<h1>Испытай удачу.</h1>
+<p class="sub">Три попытки. Один особенный результат.</p>
+
+<div class="card">
+ <div class="phone">📱</div>
+ <h2>Секретный розыгрыш</h2>
+ <p class="sub">Нажми на кнопку и попробуй свою удачу!</p>
+
+ <div id="attempts">Осталось попыток: 3</div>
+ <button id="play" onclick="play()">Попробовать</button>
+
+ <div id="result"></div>
+</div>
+
+<footer>
+Демонстрационный шуточный розыгрыш.
+Не является официальной акцией Apple.
+</footer>
+</main>
+
+<script>
+let attempts=3;
+
+function play(){
+ attempts--;
+ document.getElementById("attempts").innerText=
+ "Осталось попыток: "+attempts;
+
+ if(attempts>0){
+ document.getElementById("result").innerHTML=
+ "😅 Не повезло! Попробуй ещё раз.";
+ }else{
+ document.getElementById("result").innerHTML=
+ "<div style='color:#0071e3;font-size:30px'>🎉</div>"+
+ "<span style='color:#0071e3'>ТЫ ВЫИГРАЛ!</span>"+
+ "<br><br>-1 сом +1 сом"+
+ "<br><br>Поздравляю!";
+ document.getElementById("play").disabled=true;
+ document.getElementById("play").innerText="Попытки закончились";
+ }
+}
+</script>
+</body>
+</html>
